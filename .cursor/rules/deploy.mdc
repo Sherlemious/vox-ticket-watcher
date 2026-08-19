@@ -1,0 +1,13 @@
+---
+description: Deploy this cinema watcher; never commit Discord secrets
+alwaysApply: true
+---
+
+# Deploying this repo
+
+Follow `AGENTS.md`. Preferred command: `npm run deploy` with `DISCORD_WEBHOOK_URL` in the environment.
+
+- Ask the user for the Discord webhook. Never write it into `wrangler.jsonc` or git.
+- If the script prints JSON `ask_user`, show that text to the user and stop.
+- `RELAY_URL` is public (Vercel URL). Discord webhook / user id / `CONTROL_TOKEN` are Wrangler secrets.
+- Do not deploy `relay/` (Deno) unless the user asks.

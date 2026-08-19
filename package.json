@@ -5,9 +5,11 @@
   "type": "module",
   "description": "Watch VOX and Scene Cinemas showtimes and ping Discord when matching tickets appear.",
   "scripts": {
-    "deploy": "wrangler deploy",
+    "check": "node scripts/check-config.mjs",
+    "deploy": "node scripts/deploy.mjs",
+    "deploy:worker": "wrangler deploy",
     "dev": "wrangler dev",
-    "test": "node --test src/*.test.js"
+    "test": "node --test src/*.test.js scripts/*.test.js"
   },
   "devDependencies": {
     "wrangler": "^4.28.1"

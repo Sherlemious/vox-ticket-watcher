@@ -1,0 +1,27 @@
+# vox-ticket-watcher
+
+> Cloudflare Worker + Vercel relay that watches VOX/Scene showtimes and pings Discord. Secrets never belong in git.
+
+## For coding agents
+
+1. Read [AGENTS.md](https://github.com/Sherlemious/vox-ticket-watcher/blob/main/AGENTS.md) before deploying.
+2. Ask the user for a Discord webhook URL only (unless they want a different movie/cinema/dates).
+3. Run `npm run check` then `npm run deploy` with `DISCORD_WEBHOOK_URL` in the environment.
+4. On JSON `{ "ok": false, "ask_user": [...] }`, show `ask_user` to the human and stop.
+
+## Docs
+
+- [AGENTS.md](https://github.com/Sherlemious/vox-ticket-watcher/blob/main/AGENTS.md): deploy playbook for LLMs
+- [README.md](https://github.com/Sherlemious/vox-ticket-watcher/blob/main/README.md): human setup
+- [wrangler.jsonc](https://github.com/Sherlemious/vox-ticket-watcher/blob/main/wrangler.jsonc): public Worker config
+- [scripts/deploy.mjs](https://github.com/Sherlemious/vox-ticket-watcher/blob/main/scripts/deploy.mjs): one-command deploy
+- [LICENSE](https://github.com/Sherlemious/vox-ticket-watcher/blob/main/LICENSE)
+
+## Optional human links
+
+- [VOX Egypt](https://egy.voxcinemas.com/showtimes)
+- [Scene District 5](https://district5.scenecinemas.com)
+- [Cloudflare Workers](https://developers.cloudflare.com/workers/)
+- [Wrangler secrets](https://developers.cloudflare.com/workers/configuration/secrets/)
+- [Vercel](https://vercel.com/docs)
+- [Discord webhooks](https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks)

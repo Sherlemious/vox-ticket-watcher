@@ -6,6 +6,20 @@ Defaults are set up for **The Odyssey** IMAX at VOX City Centre Almaza and Scene
 
 **Repo:** [github.com/Sherlemious/vox-ticket-watcher](https://github.com/Sherlemious/vox-ticket-watcher)
 
+## Deploy with an AI coding agent
+
+Paste this into [Cursor](https://cursor.com), [Claude Code](https://docs.anthropic.com/en/docs/claude-code), Codex, Copilot, or any repo-aware agent:
+
+```text
+Read AGENTS.md and deploy this cinema ticket watcher.
+Ask me only for a Discord webhook URL (and movie/cinema/dates if I want something other than The Odyssey IMAX in Cairo).
+Never commit secrets or .dev.vars.
+Run npm test, npm run check, then npm run deploy with DISCORD_WEBHOOK_URL in the environment.
+If the script prints JSON with ask_user, show me those questions and stop.
+```
+
+Agents should start at [AGENTS.md](AGENTS.md) ([llms.txt](llms.txt) indexes the same files). One-command deploy is `npm run deploy` after `wrangler login` and `vercel login`.
+
 ## How it works
 
 VOX's site is a JavaScript app and blocks requests from [Cloudflare Workers](https://developers.cloudflare.com/workers/). The Worker therefore calls a tiny [Vercel](https://vercel.com/docs) relay. The relay fetches the showtime page (via the [Jina reader](https://jina.ai/reader) first, then VOX directly) and returns HTML/Markdown. A [Durable Object](https://developers.cloudflare.com/durable-objects/) keeps the poll schedule and remembers whether it already alerted.
@@ -88,6 +102,8 @@ Set these in the Vercel project: **Settings → Environment Variables**, or a lo
 The relay only fetches those two listing pages. It is not an open proxy.
 
 ## Deploy your own
+
+If an agent is doing this for you, prefer `npm run deploy` (see [AGENTS.md](AGENTS.md)). Manual steps:
 
 You need a [Cloudflare account](https://dash.cloudflare.com/sign-up) (Workers free plan is enough), a [Vercel account](https://vercel.com/signup), and a Discord server you can add a webhook to.
 
@@ -173,6 +189,8 @@ Parser tests use saved VOX Markdown / Scene HTML fixtures in `src/parse.test.js`
 
 | Path | Role |
 | --- | --- |
+| `AGENTS.md` | Deploy playbook for coding agents |
+| `scripts/deploy.mjs` | One-command Vercel + Worker deploy |
 | `src/index.js` | Worker + Durable Object |
 | `src/config.js` | Env → settings |
 | `src/parse.js` | VOX / Scene showtime parsers |
