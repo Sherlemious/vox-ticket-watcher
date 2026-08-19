@@ -1,0 +1,10 @@
+# Copy this file to `.dev.vars` for local `npx wrangler dev`.
+# Wrangler secrets for production: `npx wrangler secret put DISCORD_WEBHOOK_URL`
+# Never commit `.dev.vars` — it is gitignored.
+
+DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/your-id/your-token
+DISCORD_USER_ID=
+RELAY_URL=https://your-relay.vercel.app
+
+# Optional: require ?token=... (or Authorization: Bearer) on /start /stop /test
+# CONTROL_TOKEN=

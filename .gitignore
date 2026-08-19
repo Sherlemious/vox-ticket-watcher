@@ -1,0 +1,24 @@
+# dependencies
+node_modules/
+
+# local secrets — never commit these
+.dev.vars
+.env
+.env.*
+!.env.example
+!.dev.vars.example
+
+# Cloudflare / Vercel local state (account and project ids)
+.wrangler/
+.wrangler-dist/
+.vercel/
+**/.vercel/
+
+# generated Wrangler types (large, machine-local)
+worker-configuration.d.ts
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.pem
+*.key

@@ -1,0 +1,14 @@
+{
+  "name": "vox-fetch-relay",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "devDependencies": {
+    "vercel": "^58.5.1"
+  }
+}

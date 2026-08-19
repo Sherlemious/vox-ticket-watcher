@@ -1,0 +1,46 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cinema-ticket-watcher",
+  "main": "src/index.js",
+  "compatibility_date": "2026-08-03",
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "WATCHER",
+        "class_name": "VoxWatcher",
+      },
+    ],
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["VoxWatcher"],
+    },
+  ],
+  "vars": {
+    "POLL_SECONDS": "10",
+    "FULL_SCAN_SECONDS": "60",
+    "HEARTBEAT_SECONDS": "3600",
+    "MOVIE_TITLE": "The Odyssey",
+    "WATCHER_INSTANCE": "the-odyssey-almaza",
+    "VOX_ENABLED": "true",
+    "VOX_ORIGIN": "https://egy.voxcinemas.com",
+    "VOX_MOVIE_SLUG": "the-odyssey",
+    "VOX_CINEMA_SLUG": "city-centre-almaza",
+    "VOX_CINEMA_LABEL": "VOX - City Centre Almaza",
+    "SCENE_ENABLED": "true",
+    "SCENE_LISTING_URL": "https://district5.scenecinemas.com/movie-details/the-odyssey.html",
+    "SCENE_CINEMA_LABEL": "Scene Cinemas - District 5",
+    "WATCH_DATES": "20260814,20260815,20260816,20260817,20260818,20260819,20260820",
+    "PRIORITY_DATES": "20260818,20260819",
+    "EXPERIENCE_FILTER": "imax",
+    "STOP_AFTER_ALERT": "true",
+    "DISCORD_BOT_NAME": "Cinema Ticket Watcher",
+    "RELAY_URL": "https://your-relay.vercel.app"
+  },
+  "observability": {
+    "enabled": true,
+    "logs": { "head_sampling_rate": 1 },
+  },
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/vox.js": {
+      "maxDuration": 10
+    },
+    "api/scene.js": {
+      "maxDuration": 10
+    }
+  }
+}
